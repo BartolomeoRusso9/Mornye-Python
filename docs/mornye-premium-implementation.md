@@ -20,6 +20,7 @@ Source-level checks:
 - Confirmed the premium stylesheet is referenced by `boot-head.js` after the existing `music.css` layer.
 - Confirmed CSS block braces are balanced.
 - Confirmed the new layer contains no literal colour values or direct primitive palette references.
+- Added `tests/test_frontend_premium_layer.py` to guard stylesheet load order, balanced blocks, semantic colours, motion ceiling, accessibility hooks, and primary screen coverage.
 - Aligned the shared motion duration with the repository's 120ms motion-token ceiling.
 - Removed one stale artwork ID selector after checking the markup.
 
