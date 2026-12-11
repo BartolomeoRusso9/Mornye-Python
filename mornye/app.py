@@ -482,15 +482,15 @@ class MornyeAPI(
         """The CLI command equivalent to downloading `url` with the GUI's
         current settings (N2): what the TUI's Command panel shows."""
         from .core.cli_preview import gui_command
-        from .core.env_settings import gui_env_defaults
+        from .core.env_settings import merge_gui_settings
 
         url = str(url or "").strip()
         if not url:
             return {"status": "error", "error": "No link to turn into a command."}
         try:
-            # Same layering as a GUI download (_queue_download_batch): the
-            # MORNYE_<SETTING> defaults, then what the page sends.
-            merged = {**gui_env_defaults(), **dict(config or {})}
+            # Same layering as a GUI download: what the page sends, then the
+            # MORNYE_<SETTING> values over it.
+            merged = merge_gui_settings(dict(config or {}))
             command = gui_command(url, merged, str(self.download_dir))
         except Exception as e:
             return {"status": "error", "error": str(e)}
@@ -1125,13 +1125,12 @@ class MornyeAPI(
                 settings.setdefault("animated_artwork_api_url", artwork_api_url())
                 settings.setdefault("sound_enabled", True)
                 settings.setdefault("notification_sound", True)
-                # MORNYE_<SETTING> environment variables (core/env_settings):
-                # the page shows them until something is saved from it.
-                from .core.env_settings import gui_env_defaults
+                # Container environment settings are authoritative over this
+                # persisted file; operators configure the running service
+                # through Compose, not a stale GUI settings volume.
+                from .core.env_settings import merge_gui_settings
 
-                for key, value in gui_env_defaults().items():
-                    settings.setdefault(key, value)
-                return settings
+                return merge_gui_settings(settings)
         except Exception as e:
             self.log(f"Failed to load settings: {e}", "error")
         return {}
@@ -1525,6 +1524,43 @@ class MornyeAPI(
                 self.log(f"Download folder changed: {self.download_dir}", "ok")
                 with contextlib.suppress(Exception):
                     self._push("updateFolderLabel", self.download_dir)
+
+    def save_text_file(self, name: str, text: str) -> dict:
+        """Desktop-only: asks where to save `text` with the native Save
+        dialog and writes it there.
+
+        The window's WebKit does not download an `<a download>` blob link: it
+        opened the file in place of the app, with no way back. The web build
+        does not expose this (webapp.py), and downloads in the browser.
+        """
+        if not self._window:
+            return {"status": "unsupported"}
+        dialog_type = getattr(webview, "FileDialog", None)
+        save_type = (
+            dialog_type.SAVE
+            if dialog_type is not None
+            else getattr(webview, "SAVE_DIALOG", None)
+        )
+        if save_type is None:
+            return {"status": "unsupported"}
+        filename = Path(str(name or "")).name or "Mornye.txt"
+        downloads = Path.home() / "Downloads"
+        try:
+            result = self._window.create_file_dialog(
+                save_type,
+                directory=str(downloads if downloads.is_dir() else Path.home()),
+                save_filename=filename,
+            )
+        except Exception as e:
+            return {"status": "error", "error": f"Could not open the Save dialog: {e}"}
+        if not result:
+            return {"status": "cancelled"}
+        target = Path(result if isinstance(result, str) else result[0])
+        try:
+            target.write_text(str(text), encoding="utf-8")
+        except OSError as e:
+            return {"status": "error", "error": f"Could not save {target.name}: {e}"}
+        return {"status": "ok", "path": str(target)}
 
     def get_home_dir(self) -> str:
         """Return the user's home dir for desktop and browser folder pickers."""
@@ -2384,6 +2420,38 @@ class MornyeAPI(
             if retry_keys:
                 self._retries_in_flight().difference_update(retry_keys)
 
+    def download_link_with_settings(
+        self, url: str, overrides: dict | None = None
+    ) -> dict:
+        """Downloads a whole link the way the page would, in the calling thread.
+
+        For downloads that arrive without the page (a queued REST job, an
+        Apple Shortcut): they used to run with MornyeConfig() plus the folder
+        layout, so quality, services, conversion, lyrics, metadata and Hi-Res
+        verification all fell back to their defaults whatever the Settings
+        page showed. Here the saved Settings are the config, as if the page
+        had sent them, and `overrides` (what the request itself asked for:
+        quality, services, network destination) go on top.
+        """
+        tracks = self._release_tracks(url)
+        if not tracks:
+            raise ValueError(f"Nothing to download at {url}")
+        config = dict(self.load_settings() or {})
+        config.update({k: v for k, v in (overrides or {}).items() if v is not None})
+        if (overrides or {}).get("services"):
+            # The page sends the first service as the preferred one; a saved
+            # preference from another order would put it back in front.
+            config["preferred_service"] = config["services"][0]
+        return self.run_download_job(
+            {
+                "indices": list(range(len(tracks))),
+                "tracks": [t.model_dump(mode="json") for t in tracks],
+                "source_url": url,
+                "whole": True,
+                "config": config,
+            }
+        )
+
     def _run_download_job(self, payload: dict) -> dict:
         from .core.models import TrackMetadata
 
@@ -2435,6 +2503,7 @@ class MornyeAPI(
             announce=payload.get("session") == self._session_id,
             is_retry=retry_keys is not None,
             expected_generation=expected_generation,
+            described=bool(payload.get("described")),
         )
         return {"tracks": len(indices)}
 
@@ -2495,6 +2564,14 @@ class MornyeAPI(
             finish_event = threading.Event()
             self._active_download_events.add(stop_event)
             self._active_finish_events.add(finish_event)
+        from .core.job_queue import current_job
+
+        job = current_job()
+        if job is not None:
+            # A queued job (run_download_job, in the queue's worker): its own
+            # Cancel stops this batch, its Pause lets it finish what is in
+            # flight (core/job_queue.py, JobControl).
+            job.bind(stop=stop_event.set, finish=finish_event.set)
         lock_acquired = False
         try:
             self._await_download_slot(selected_indices)
@@ -2502,13 +2579,12 @@ class MornyeAPI(
             if stop_event.is_set() or finish_event.is_set():
                 self.log("Download stopped before it started.", "warning")
                 return
-            # Settings the page does not send (timeout_s, save_lrc, …) come
-            # from MORNYE_<SETTING> when the container sets them; whatever
-            # the page did send wins (core/env_settings.py).
+            # Environment values remain authoritative even when a page sends
+            # stale settings it loaded before the container was reconfigured.
             if isinstance(config, dict):
-                from .core.env_settings import gui_env_defaults
+                from .core.env_settings import merge_gui_settings
 
-                config = {**gui_env_defaults(), **config}
+                config = merge_gui_settings(config)
             self._run_download_batch(
                 selected_indices,
                 config,
@@ -2669,6 +2745,7 @@ class MornyeAPI(
         collection_name: str | None = None,
         announce: bool = True,
         is_retry: bool = False,
+        described: bool = False,
         stop_event: threading.Event | None = None,
         finish_event: threading.Event | None = None,
     ) -> None:
@@ -2681,6 +2758,11 @@ class MornyeAPI(
         app_background_download_finished instead of app_download_finished.
         `is_retry` keeps the failure list from growing back: a retry only
         updates the rows still listed (core/failed_tracks.py).
+        `described` marks tracks that arrived fully described (title,
+        artists, album, ISRC, the service they came from), the songs a
+        paired phone sends over Mornye Link: they are downloaded from that
+        metadata instead of being looked up again through a link, which a
+        track known only by another service's id does not have.
         """
         self._download_active.set()
         from .client import _CleanConsoleFormatter
@@ -2968,7 +3050,7 @@ class MornyeAPI(
                 # whole URL and minted `music.apple.com/track/{id}`, a path
                 # Apple Music does not have and the parser rejects.
                 from .core.models import TrackMetadata
-                from .core.tracklist import track_url
+                from .core.tracklist import described_track_key, track_url
 
                 for i in selected_indices:
                     t = (
@@ -2977,7 +3059,16 @@ class MornyeAPI(
                         else self.current_tracks[i]
                     )
                     t_url = track_url(t, source)
-                    if t_url:
+                    if described and isinstance(t, TrackMetadata):
+                        # Its own link, or none: track_url() would read an
+                        # id from another service (an Amazon ASIN) as a
+                        # Spotify one and mint a link that does not exist.
+                        # Nothing is looked up again either way: the
+                        # metadata it came with is what is downloaded.
+                        t_url = t.external_url or described_track_key(t, i)
+                        urls_to_download.append(t_url)
+                        prefetched[t_url] = t
+                    elif t_url:
                         urls_to_download.append(t_url)
                         if from_a_link and isinstance(t, TrackMetadata):
                             prefetched[t_url] = t
@@ -3056,6 +3147,13 @@ class MornyeAPI(
             )
             deferred_download_hooks: list[tuple[Any, Any]] = []
             post_delivery_hooks = [log_hook, failed_hook]
+            from .core.job_queue import current_job
+
+            queued_job = current_job()
+            if queued_job is not None:
+                # "7 of 12" for the queued job this batch is (Mornye Link's
+                # downloads.jobs reads it).
+                post_delivery_hooks.append(queued_job.track_finished)
             # Notifications configured by the environment (MORNYE_NOTIFY and
             # friends): a GUI or --web download has no --notify flag, and a
             # container is exactly where nobody watches the run (issue #254).
@@ -3663,10 +3761,22 @@ def run_gui() -> None:
     with contextlib.suppress(Exception):
         Path(storage_path).mkdir(parents=True, exist_ok=True)
 
+    # A stable origin also means the web view's HTTP cache outlives an
+    # update: the window kept running the previous version's frontend.
+    # The server now sends it as never cached, and a cache filled before
+    # the frontend changed is dropped here (gui_http.py).
+    from . import __version__
+    from .gui_http import NoStoreBottleServer, clear_stale_webview_cache
+
+    with contextlib.suppress(Exception):
+        if clear_stale_webview_cache(storage_path, html_path, __version__):
+            _quiet_log.info("frontend changed: cleared the window's HTTP cache")
+
     try:
         webview.start(
             http_server=True,
             http_port=_pick_gui_port(),
+            server=NoStoreBottleServer,
             private_mode=False,
             storage_path=storage_path,
             icon=window_icon,
