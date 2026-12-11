@@ -518,3 +518,212 @@ input[type="range"] {
     animation-iteration-count: 1 !important;
   }
 }
+
+
+/* Queue, history and download surfaces */
+.page-body {
+  max-width: 1240px;
+  padding-inline: 32px;
+}
+
+.queue-panel,
+.queue-item,
+#view-queue .live-panel,
+#view-queue .failed-panel {
+  border-radius: var(--radius-2);
+}
+
+.queue-panel {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: var(--elevation-overlay);
+}
+
+.queue-panel header {
+  padding: 22px 24px 16px;
+}
+
+.queue-panel h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+
+.queue-summary .qs-item {
+  border-radius: var(--radius-1);
+  background: var(--raised);
+}
+
+.queue-summary .qs-item.is-filtering {
+  border-color: var(--signal-strong);
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+}
+
+.queue-item {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.queue-item .qi-title,
+.local-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+.seg-tabs {
+  gap: 6px;
+}
+
+.seg-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+}
+
+.seg-tab.active {
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--signal) 24%, var(--rule));
+}
+
+/* Settings: readable hierarchy without changing the existing tab model */
+#view-settings > .tab-bar .stab {
+  min-height: 40px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+}
+
+#view-settings > .tab-bar .stab.active {
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--signal) 20%, var(--rule));
+}
+
+#view-settings > .s-body {
+  padding: 8px 34px 40px;
+}
+
+#view-settings .s-row {
+  min-height: 54px;
+  border-bottom-color: var(--rule);
+}
+
+#view-settings .s-row label,
+#view-settings .s-row .s-label {
+  font-weight: 600;
+}
+
+.status-card,
+.api-config-pill,
+.folder-pill,
+.profile-traits li {
+  border-radius: var(--radius-1);
+}
+
+.status-card {
+  background: var(--surface);
+  border-color: var(--rule);
+}
+
+.status-card-header {
+  gap: 12px;
+}
+
+/* Stats: a quiet dashboard with clear metric groupings */
+.stat-tiles {
+  overflow: hidden;
+  border-radius: var(--radius-2);
+  background: var(--surface);
+}
+
+.stat-tile {
+  padding: 20px;
+}
+
+.stat-tile-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+
+.stat-bar-track {
+  border-radius: 999px;
+}
+
+.profile-traits li {
+  padding: 16px;
+  background: var(--surface);
+}
+
+/* Local library and Following */
+.local-drop-zone {
+  border-radius: var(--radius-2);
+  border-color: var(--rule-strong);
+  background: var(--surface);
+}
+
+.local-thumb,
+.pl-artwork,
+.m-song-art {
+  border-radius: 7px;
+}
+
+.local-issue,
+.local-badge {
+  border-radius: 999px;
+}
+
+#view-following .sub-actions select,
+#view-following input,
+#view-local input,
+#view-local select {
+  border-radius: var(--radius-1);
+}
+
+/* Logs: retain monospaced data, soften the surrounding frame */
+#view-logs {
+  padding: 24px;
+}
+
+#log-panel {
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+#log-header {
+  min-height: 52px;
+  padding-inline: 18px;
+}
+
+#logArea {
+  padding: 18px 20px;
+  line-height: 1.75;
+}
+
+/* Artwork remains square and uncropped by surrounding containers. */
+.explore-card img,
+.explore-cover-blank,
+.recent-card img,
+.album-art,
+#album-artwork,
+#album-cover {
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .page-body {
+    padding-inline: 16px;
+  }
+
+  #view-settings > .s-body {
+    padding: 8px 16px 28px;
+  }
+
+  #view-logs {
+    padding: 14px;
+  }
+
+  .stat-tile {
+    padding: 14px;
+  }
+}
