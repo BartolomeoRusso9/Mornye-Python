@@ -1,0 +1,520 @@
+/* Mornye Premium — shared visual layer.
+   Loaded after the legacy and music styles so the redesign can be applied
+   progressively without changing markup, event handlers, or app behaviour.
+   All colours come from the existing semantic theme/accent tokens. */
+
+:root,
+body {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  --text-2xl: 30px;
+  --tracking-label: .08em;
+  --radius-1: 9px;
+  --radius-2: 13px;
+  --row: 40px;
+  --row-head: 34px;
+  --rail: 248px;
+  --dock: 56px;
+  --motion: 180ms;
+  --elevation-overlay: 0 18px 48px rgba(var(--shade-rgb), .28), 0 0 0 1px var(--rule);
+}
+
+html,
+body {
+  font-family: var(--font);
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[tabindex] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal-strong);
+  outline-offset: 3px;
+}
+
+/* App frame and navigation */
+#titlebar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+#tb-logo > span:first-child,
+.sb-name {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+#sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  padding: 22px 14px 14px;
+  gap: 3px;
+}
+
+.sb-brand {
+  min-height: 52px;
+  padding: 3px 8px 18px;
+  gap: 10px;
+}
+
+.sb-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.sb-name {
+  font-size: 23px;
+  letter-spacing: -.055em;
+}
+
+.sb-version {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
+.sb-group {
+  padding: 18px 10px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.nav-btn {
+  height: 40px;
+  padding: 0 12px;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -.01em;
+}
+
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-btn:hover {
+  background: var(--raised);
+}
+
+.nav-btn.active {
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--signal) 22%, var(--rule));
+  color: var(--text);
+  font-weight: 650;
+}
+
+.nav-btn.active svg {
+  color: var(--signal-text);
+}
+
+.nav-btn.active::before {
+  width: 3px;
+  height: 18px;
+  left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+
+.sb-collapse,
+.sb-group-add {
+  border-radius: var(--radius-1);
+}
+
+#content {
+  background: var(--ground);
+  scroll-behavior: smooth;
+}
+
+/* Page hierarchy */
+.s-header {
+  padding: 34px 40px 20px;
+}
+
+.s-header h1,
+#explore-greeting,
+.hero-title,
+#album-title,
+.player-heading h1,
+#view-player > .s-header h1 {
+  font-family: var(--font-display);
+  font-weight: 760;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.s-header h1,
+#explore-greeting {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+#home-hero {
+  padding: 38px 40px 18px;
+}
+
+.hero-title {
+  font-size: clamp(30px, 4vw, 44px);
+  text-transform: none;
+  letter-spacing: -.055em;
+}
+
+.hero-subtitle {
+  margin-top: 9px;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.hero-version {
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  letter-spacing: 0;
+}
+
+.hero-update-badge {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Search and primary actions */
+.search-container {
+  gap: 8px;
+  max-width: 980px;
+  margin-top: 20px;
+}
+
+#urlInput,
+.url-wrap input,
+input[type="text"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+select,
+textarea {
+  border-radius: var(--radius-1);
+}
+
+#urlInput {
+  min-height: 48px;
+  padding-inline: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  box-shadow: inset 0 1px 0 rgba(var(--shade-rgb), .04);
+}
+
+#urlInput:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--signal-strong);
+}
+
+#fetchBtn,
+.act-btn,
+button.primary,
+.btn.primary {
+  border-radius: 999px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+#fetchBtn {
+  min-height: 44px;
+  padding-inline: 22px;
+}
+
+.act-btn {
+  min-height: 38px;
+  padding-inline: 16px;
+}
+
+.mode-btn,
+.search-source {
+  border-radius: 999px;
+}
+
+/* Shelves, cards, covers and track lists */
+.explore-section-title,
+.recent-label {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+.explore-card,
+.recent-card,
+.album-card,
+#album-card,
+.panel,
+.settings-card,
+.setting-card {
+  border-radius: var(--radius-2);
+}
+
+.explore-card {
+  overflow: hidden;
+  transition: transform var(--motion) ease, background var(--motion) ease;
+}
+
+.explore-card:hover,
+.recent-card:hover {
+  transform: translateY(-3px);
+}
+
+.explore-card img,
+.explore-cover-blank,
+.recent-card img,
+.album-art,
+#album-artwork,
+#album-cover {
+  border-radius: var(--radius-1);
+}
+
+.explore-card-title {
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.explore-card-subtitle {
+  line-height: 1.45;
+}
+
+.track-row,
+.song-row,
+.recent-song,
+.m-song {
+  border-radius: var(--radius-1);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+td,
+th {
+  border-color: var(--rule);
+}
+
+/* Shared panels, controls and settings */
+.panel,
+.dialog,
+.modal,
+.settings-section,
+.setting-row,
+#player-playlist-modal {
+  border-radius: var(--radius-2);
+}
+
+.dialog,
+.modal,
+#player-playlist-modal {
+  box-shadow: var(--elevation-overlay);
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--signal-strong);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--signal-strong);
+}
+
+:where(button, .act-btn, .btn, .nav-btn) {
+  transition:
+    color var(--motion) ease,
+    background-color var(--motion) ease,
+    border-color var(--motion) ease,
+    transform var(--motion) ease;
+}
+
+/* Persistent player — a calm, tactile control surface */
+#player-bar {
+  min-height: 76px;
+  padding-inline: 22px;
+  gap: 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -10px 34px rgba(var(--shade-rgb), .08);
+}
+
+#player-bar .pl-info {
+  gap: 12px;
+}
+
+#player-bar .pl-artwork {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+#player-bar .pl-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#player-bar .pl-quality {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+#player-bar .pl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+}
+
+#player-bar .pl-btn:hover {
+  background: var(--raised);
+}
+
+#player-bar .pl-btn.pl-main {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+}
+
+#player-bar .pl-seek {
+  gap: 10px;
+}
+
+#player-bar .pl-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+#queue-dock {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2) var(--radius-2) 0 0;
+  background: var(--surface);
+}
+
+/* Full-screen Now Playing keeps the artwork in charge */
+#np-view {
+  font-family: var(--font);
+}
+
+.np-cover-wrap {
+  border-radius: 16px;
+  box-shadow: 0 22px 56px rgba(var(--shade-rgb), .28);
+}
+
+.np-cover-wrap img {
+  border-radius: inherit;
+}
+
+.np-title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+}
+
+.np-artist {
+  font-size: 16px;
+}
+
+.np-close,
+.np-volume,
+.np-tabs,
+.np-control,
+.np-btn {
+  border-radius: 999px;
+}
+
+.np-seek,
+.np-seek::-webkit-slider-runnable-track {
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .s-header {
+    padding: 28px 26px 16px;
+  }
+
+  #home-hero {
+    padding: 30px 26px 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  #sidebar {
+    padding: 8px 10px;
+  }
+
+  #player-bar {
+    min-height: 64px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  #player-bar .pl-artwork {
+    width: 36px;
+    height: 36px;
+  }
+
+  #home-hero {
+    padding: 24px 18px 12px;
+  }
+
+  .s-header {
+    padding: 24px 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
