@@ -33,6 +33,8 @@ document.write('<link rel="stylesheet" href="css/utilities.css?_=' + Date.now() 
 // nothing in the console look. Last, so they win the ties.
 document.write('<link rel="stylesheet" href="css/music-tokens.css?_=' + Date.now() + '">');
 document.write('<link rel="stylesheet" href="css/music.css?_=' + Date.now() + '">');
+// Premium visual layer: shared refinements over both existing interface styles.
+document.write('<link rel="stylesheet" href="css/premium.css?_=' + Date.now() + '">');
 // Theme, applied before the first paint. app.js used to do this only from
 // its 'pywebviewready' handler, which meant the window painted light and
 // then flipped — and in --web mode that event never fires until you are

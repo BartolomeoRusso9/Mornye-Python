@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="../mornye/frontend/css/tokens.css">
 <link rel="stylesheet" href="../mornye/frontend/css/base.css">
 <link rel="stylesheet" href="../mornye/frontend/css/components.css">
+<link rel="stylesheet" href="../mornye/frontend/css/premium.css">
 <style>
   /* Page layout only — nothing here belongs to a component. */
   .sg { max-width: 1100px; margin: 0 auto; padding: var(--space-6) var(--space-5) 120px; display: grid; gap: var(--space-8); }
@@ -33,6 +34,9 @@
   .notices { display: grid; gap: var(--space-2); max-width: 520px; }
   .field-wrap { width: 360px; max-width: 100%; }
   .sub { font-size: var(--text-md); font-weight: var(--weight-regular); }
+  .type-ui { font-family: var(--font-ui); }
+  .type-display { font-family: var(--font-display); letter-spacing: -.045em; }
+  .type-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
@@ -48,14 +52,14 @@
   </section>
 
   <section>
-    <h2>Type — one family, hierarchy by size, weight and capitals</h2>
-    <div class="type-row"><span class="label">2xl · 700</span><h1>Night Signals</h1></div>
-    <div class="type-row"><span class="label">xl · 700</span><h2>Queue</h2></div>
-    <div class="type-row"><span class="label">lg · 500</span><h3>Low Hours</h3></div>
-    <div class="type-row"><span class="label">md · 400</span><span>Arden Vale · Night Signals · track 3 of 12</span></div>
+    <h2>Type — interface, display and technical data</h2>
+    <div class="type-row"><span class="label">display</span><h1 class="type-display">Night Signals</h1></div>
+    <div class="type-row"><span class="label">heading</span><h2 class="type-display">Queue</h2></div>
+    <div class="type-row"><span class="label">section</span><h3 class="type-display">Low Hours</h3></div>
+    <div class="type-row"><span class="label">interface</span><span class="type-ui">Arden Vale · Night Signals · track 3 of 12</span></div>
     <div class="type-row"><span class="label">sm · 400</span><span class="muted" style="font-size: var(--text-sm)">Failed tracks stay here until you retry or clear them.</span></div>
     <div class="type-row"><span class="label">label</span><span class="label">Downloads · Released · Tracks</span></div>
-    <div class="type-row"><span class="label">data</span><span class="num">0602567891234 · 18.4 / 29.6 MB · 4.2 MB/s · -&gt; != fi</span></div>
+    <div class="type-row"><span class="label">technical</span><span class="num type-mono">0602567891234 · 18.4 / 29.6 MB · 4.2 MB/s · -&gt; != fi</span></div>
   </section>
 
   <section>

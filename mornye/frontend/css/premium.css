@@ -1,0 +1,1079 @@
+/* Mornye Premium — shared visual layer.
+   Loaded after the legacy and music styles so the redesign can be applied
+   progressively without changing markup, event handlers, or app behaviour.
+   All colours come from the existing semantic theme/accent tokens. */
+
+:root,
+body {
+  --font: var(--font-ui);
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 15px;
+  --text-xl: 20px;
+  --text-2xl: 30px;
+  --tracking-label: .08em;
+  --radius-1: 9px;
+  --radius-2: 13px;
+  --row: 40px;
+  --row-head: 34px;
+  --rail: 248px;
+  --dock: 56px;
+  --motion: 120ms;
+  --elevation-overlay: 0 18px 48px rgba(var(--shade-rgb), .28), 0 0 0 1px var(--rule);
+}
+
+html,
+body {
+  font-family: var(--font);
+  letter-spacing: -.01em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+[tabindex] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--signal-strong);
+  outline-offset: 3px;
+}
+
+/* App frame and navigation */
+#titlebar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+#tb-logo > span:first-child,
+.sb-name {
+  font-family: var(--font-display);
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+#sidebar {
+  background: var(--surface);
+  border-right: 1px solid var(--rule);
+  padding: 22px 14px 14px;
+  gap: 3px;
+}
+
+.sb-brand {
+  min-height: 52px;
+  padding: 3px 8px 18px;
+  gap: 10px;
+}
+
+.sb-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.sb-name {
+  font-size: 23px;
+  letter-spacing: -.055em;
+}
+
+.sb-version {
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 10px;
+}
+
+.sb-group {
+  padding: 18px 10px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.nav-btn {
+  height: 40px;
+  padding: 0 12px;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: -.01em;
+}
+
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.nav-btn:hover {
+  background: var(--raised);
+}
+
+.nav-btn.active {
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--signal) 22%, var(--rule));
+  color: var(--text);
+  font-weight: 650;
+}
+
+.nav-btn.active svg {
+  color: var(--signal-text);
+}
+
+.nav-btn.active::before {
+  width: 3px;
+  height: 18px;
+  left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+
+.sb-collapse,
+.sb-group-add {
+  border-radius: var(--radius-1);
+}
+
+#content {
+  background: var(--ground);
+  scroll-behavior: smooth;
+}
+
+/* Page hierarchy */
+.s-header {
+  padding: 34px 40px 20px;
+}
+
+.s-header h1,
+#explore-greeting,
+.hero-title,
+#album-title,
+.player-heading h1,
+#view-player > .s-header h1 {
+  font-family: var(--font-display);
+  font-weight: 760;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+.s-header h1,
+#explore-greeting {
+  font-size: clamp(28px, 3vw, 38px);
+}
+
+#home-hero {
+  padding: 38px 40px 18px;
+}
+
+.hero-title {
+  font-size: clamp(30px, 4vw, 44px);
+  text-transform: none;
+  letter-spacing: -.055em;
+}
+
+.hero-subtitle {
+  margin-top: 9px;
+  max-width: 62ch;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.hero-version {
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  letter-spacing: 0;
+}
+
+.hero-update-badge {
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+/* Search and primary actions */
+.search-container {
+  gap: 8px;
+  max-width: 980px;
+  margin-top: 20px;
+}
+
+#urlInput,
+.url-wrap input,
+input[type="text"],
+input[type="url"],
+input[type="search"],
+input[type="number"],
+select,
+textarea {
+  border-radius: var(--radius-1);
+}
+
+#urlInput {
+  min-height: 48px;
+  padding-inline: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  box-shadow: inset 0 1px 0 rgba(var(--shade-rgb), .04);
+}
+
+#urlInput:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--signal-strong);
+}
+
+#fetchBtn,
+.act-btn,
+button.primary,
+.btn.primary {
+  border-radius: 999px;
+  font-weight: 650;
+  letter-spacing: -.01em;
+}
+
+#fetchBtn {
+  min-height: 44px;
+  padding-inline: 22px;
+}
+
+.act-btn {
+  min-height: 38px;
+  padding-inline: 16px;
+}
+
+.mode-btn,
+.search-source {
+  border-radius: 999px;
+}
+
+/* Shelves, cards, covers and track lists */
+.explore-section-title,
+.recent-label {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+.explore-card,
+.recent-card,
+.album-card,
+#album-card,
+.panel,
+.settings-card,
+.setting-card {
+  border-radius: var(--radius-2);
+}
+
+.explore-card {
+  overflow: hidden;
+  transition: transform var(--motion) ease, background var(--motion) ease;
+}
+
+.explore-card:hover,
+.recent-card:hover {
+  transform: translateY(-3px);
+}
+
+.explore-card img,
+.explore-cover-blank,
+.recent-card img,
+.album-art,
+#album-artwork,
+#album-cover {
+  border-radius: var(--radius-1);
+}
+
+.explore-card-title {
+  font-weight: 650;
+  letter-spacing: -.02em;
+}
+
+.explore-card-subtitle {
+  line-height: 1.45;
+}
+
+.track-row,
+.song-row,
+.recent-song,
+.m-song {
+  border-radius: var(--radius-1);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+td,
+th {
+  border-color: var(--rule);
+}
+
+/* Shared panels, controls and settings */
+.panel,
+.dialog,
+.modal,
+.settings-section,
+.setting-row,
+#player-playlist-modal {
+  border-radius: var(--radius-2);
+}
+
+.dialog,
+.modal,
+#player-playlist-modal {
+  box-shadow: var(--elevation-overlay);
+}
+
+input,
+select,
+textarea {
+  accent-color: var(--signal-strong);
+}
+
+input[type="checkbox"],
+input[type="radio"],
+input[type="range"] {
+  accent-color: var(--signal-strong);
+}
+
+:where(button, .act-btn, .btn, .nav-btn) {
+  transition:
+    color var(--motion) ease,
+    background-color var(--motion) ease,
+    border-color var(--motion) ease,
+    transform var(--motion) ease;
+}
+
+/* Persistent player — a calm, tactile control surface */
+#player-bar {
+  min-height: 76px;
+  padding-inline: 22px;
+  gap: 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -10px 34px rgba(var(--shade-rgb), .08);
+}
+
+#player-bar .pl-info {
+  gap: 12px;
+}
+
+#player-bar .pl-artwork {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+#player-bar .pl-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+#player-bar .pl-quality {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+#player-bar .pl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+}
+
+#player-bar .pl-btn:hover {
+  background: var(--raised);
+}
+
+#player-bar .pl-btn.pl-main {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 0;
+}
+
+#player-bar .pl-seek {
+  gap: 10px;
+}
+
+#player-bar .pl-time {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+
+#queue-dock {
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2) var(--radius-2) 0 0;
+  background: var(--surface);
+}
+
+/* Full-screen Now Playing keeps the artwork in charge */
+#np-view {
+  font-family: var(--font);
+}
+
+.np-cover-wrap {
+  border-radius: 16px;
+  box-shadow: 0 22px 56px rgba(var(--shade-rgb), .28);
+}
+
+.np-cover-wrap img {
+  border-radius: inherit;
+}
+
+.np-title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+}
+
+.np-artist {
+  font-size: 16px;
+}
+
+.np-close,
+.np-volume,
+.np-tabs,
+.np-control,
+.np-btn {
+  border-radius: 999px;
+}
+
+.np-seek,
+.np-seek::-webkit-slider-runnable-track {
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .s-header {
+    padding: 28px 26px 16px;
+  }
+
+  #home-hero {
+    padding: 30px 26px 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  #sidebar {
+    padding: 8px 10px;
+  }
+
+  #player-bar {
+    min-height: 64px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  #player-bar .pl-artwork {
+    width: 36px;
+    height: 36px;
+  }
+
+  #home-hero {
+    padding: 24px 18px 12px;
+  }
+
+  .s-header {
+    padding: 24px 18px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* Queue, history and download surfaces */
+.page-body {
+  max-width: 1240px;
+  padding-inline: 32px;
+}
+
+.queue-panel,
+.queue-item,
+#view-queue .live-panel,
+#view-queue .failed-panel {
+  border-radius: var(--radius-2);
+}
+
+.queue-panel {
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  box-shadow: var(--elevation-overlay);
+}
+
+.queue-panel header {
+  padding: 22px 24px 16px;
+}
+
+.queue-panel h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  letter-spacing: -.035em;
+}
+
+.queue-summary .qs-item {
+  border-radius: var(--radius-1);
+  background: var(--raised);
+}
+
+.queue-summary .qs-item.is-filtering {
+  border-color: var(--signal-strong);
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+}
+
+.queue-item {
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+}
+
+.queue-item .qi-title,
+.local-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+.seg-tabs {
+  gap: 6px;
+}
+
+.seg-tab {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+}
+
+.seg-tab.active {
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--signal) 24%, var(--rule));
+}
+
+/* Settings: readable hierarchy without changing the existing tab model */
+#view-settings > .tab-bar .stab {
+  min-height: 40px;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+}
+
+#view-settings > .tab-bar .stab.active {
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--signal) 20%, var(--rule));
+}
+
+#view-settings > .s-body {
+  padding: 8px 34px 40px;
+}
+
+#view-settings .s-row {
+  min-height: 54px;
+  border-bottom-color: var(--rule);
+}
+
+#view-settings .s-row label,
+#view-settings .s-row .s-label {
+  font-weight: 600;
+}
+
+.status-card,
+.api-config-pill,
+.folder-pill,
+.profile-traits li {
+  border-radius: var(--radius-1);
+}
+
+.status-card {
+  background: var(--surface);
+  border-color: var(--rule);
+}
+
+.status-card-header {
+  gap: 12px;
+}
+
+/* Stats: a quiet dashboard with clear metric groupings */
+#view-stats .stat-tiles {
+  border-radius: var(--radius-2);
+}
+
+.stat-tiles {
+  overflow: hidden;
+  border-radius: var(--radius-2);
+  background: var(--surface);
+}
+
+.stat-tile {
+  padding: 20px;
+}
+
+.stat-tile-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+
+.stat-bar-track {
+  border-radius: 999px;
+}
+
+.profile-traits li {
+  padding: 16px;
+  background: var(--surface);
+}
+
+/* Local library and Following */
+.local-drop-zone {
+  border-radius: var(--radius-2);
+  border-color: var(--rule-strong);
+  background: var(--surface);
+}
+
+.local-thumb,
+.pl-artwork,
+.m-song-art {
+  border-radius: 7px;
+}
+
+.local-issue,
+.local-badge {
+  border-radius: 999px;
+}
+
+#view-following .sub-actions select,
+#view-following input,
+#view-local input,
+#view-local select {
+  border-radius: var(--radius-1);
+}
+
+/* Logs: retain monospaced data, soften the surrounding frame */
+#view-logs {
+  padding: 24px;
+}
+
+#log-panel {
+  border-radius: var(--radius-2);
+  overflow: hidden;
+}
+
+#log-header {
+  min-height: 52px;
+  padding-inline: 18px;
+}
+
+#logArea {
+  padding: 18px 20px;
+  line-height: 1.75;
+  font-family: var(--font-mono);
+}
+
+/* Artwork remains square and uncropped by surrounding containers. */
+.explore-card img,
+.explore-cover-blank,
+.recent-card img,
+.album-art,
+#album-artwork,
+#album-cover {
+  overflow: hidden;
+}
+
+@media (max-width: 760px) {
+  .page-body {
+    padding-inline: 16px;
+  }
+
+  #view-settings > .s-body {
+    padding: 8px 16px 28px;
+  }
+
+  #view-logs {
+    padding: 14px;
+  }
+
+  .stat-tile {
+    padding: 14px;
+  }
+}
+
+
+/* The Music preset has intentionally stronger selectors. These matching
+   overrides let Premium win there too, without changing the saved preset. */
+html[data-style="music"],
+body[data-style="music"] {
+  --player-h: 76px;
+}
+
+html[data-style="music"] #sidebar {
+  padding: 22px 14px 14px;
+  background: var(--surface);
+  border-right-color: var(--rule);
+}
+
+html[data-style="music"] .sb-brand {
+  padding: 3px 8px 18px;
+  min-height: 52px;
+  gap: 10px;
+}
+
+html[data-style="music"] .sb-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+html[data-style="music"] .sb-name {
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: -.055em;
+}
+
+html[data-style="music"] .sb-group {
+  padding: 18px 10px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+html[data-style="music"] .nav-btn {
+  height: 40px;
+  padding-inline: 12px;
+  gap: 11px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+html[data-style="music"] .nav-btn.active {
+  background: color-mix(in srgb, var(--signal) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--signal) 22%, var(--rule));
+}
+
+html[data-style="music"] .nav-btn.active::before {
+  display: block;
+  width: 3px;
+  height: 18px;
+  left: -1px;
+  border-radius: 0 4px 4px 0;
+}
+
+html[data-style="music"] .s-header {
+  padding: 34px 40px 20px;
+}
+
+html[data-style="music"] .s-header h1,
+html[data-style="music"] #explore-greeting {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+  line-height: 1.08;
+}
+
+html[data-style="music"] #urlInput {
+  min-height: 48px;
+  padding-inline: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-1);
+  background: var(--surface);
+}
+
+html[data-style="music"] #urlInput:focus {
+  border-color: var(--signal-strong);
+}
+
+html[data-style="music"] #fetchBtn {
+  min-height: 44px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+html[data-style="music"] .explore-section-title,
+html[data-style="music"] .recent-label {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 720;
+  letter-spacing: -.035em;
+}
+
+html[data-style="music"] .explore-card img,
+html[data-style="music"] .explore-cover-blank,
+html[data-style="music"] .recent-card img {
+  border-radius: var(--radius-1);
+}
+
+html[data-style="music"] .explore-card:hover img {
+  filter: none;
+  outline: 1px solid var(--signal-strong);
+  outline-offset: -1px;
+}
+
+html[data-style="music"] #player-bar {
+  height: var(--player-h);
+  min-height: var(--player-h);
+  padding-inline: 22px;
+  gap: 18px;
+  background: var(--surface);
+  border-top: 1px solid var(--rule);
+  box-shadow: 0 -10px 34px rgba(var(--shade-rgb), .08);
+}
+
+html[data-style="music"] #player-bar .pl-info {
+  height: 52px;
+  gap: 12px;
+  padding: 0 12px 0 4px;
+  border-radius: var(--radius-1);
+  background: transparent;
+}
+
+html[data-style="music"] #player-bar .pl-artwork {
+  width: 44px;
+  height: 44px;
+  border-radius: 7px;
+}
+
+html[data-style="music"] #player-bar .pl-track-meta {
+  text-align: left;
+}
+
+html[data-style="music"] #player-bar .pl-title {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+html[data-style="music"] #player-bar .pl-btn,
+html[data-style="music"] #player-bar .pl-btn:hover {
+  border-radius: 50%;
+}
+
+html[data-style="music"] #player-bar .pl-btn.pl-main {
+  width: 42px;
+  height: 42px;
+  background: var(--signal);
+  color: var(--signal-ink);
+}
+
+html[data-style="music"] .np-cover-wrap {
+  border-radius: 18px;
+  box-shadow: 0 22px 56px rgba(var(--shade-rgb), .28);
+}
+
+html[data-style="music"] #np-cover {
+  border-radius: inherit;
+}
+
+html[data-style="music"] .np-title {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 760;
+  letter-spacing: -.045em;
+}
+
+html[data-style="music"] .stab {
+  min-height: 40px;
+  border-radius: var(--radius-1);
+}
+
+html[data-style="music"] .stab.active {
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--signal) 20%, var(--rule));
+  box-shadow: none;
+}
+
+html[data-style="music"] #view-settings > .s-body {
+  padding: 8px 34px 40px;
+}
+
+html[data-style="music"] #view-settings > .tab-bar .stab.active {
+  background: color-mix(in srgb, var(--signal) 10%, var(--surface));
+  border-color: color-mix(in srgb, var(--signal) 20%, var(--rule));
+}
+
+html[data-style="music"] .queue-item {
+  margin-bottom: 8px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+}
+
+html[data-style="music"] .stat-tiles {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+}
+
+html[data-style="music"] .stat-tile {
+  padding: 20px;
+}
+
+html[data-style="music"] .stat-tile-value {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -.04em;
+}
+
+@media (max-width: 760px) {
+  html[data-style="music"] .s-header {
+    padding: 24px 18px 14px;
+  }
+
+  html[data-style="music"] #player-bar {
+    height: 64px;
+    min-height: 64px;
+    padding-inline: 10px;
+    gap: 8px;
+  }
+
+  html[data-style="music"] #player-bar .pl-artwork {
+    width: 36px;
+    height: 36px;
+  }
+
+  html[data-style="music"] #view-settings > .s-body {
+    padding: 8px 16px 28px;
+  }
+}
+
+
+/* History and spoken-word/radio views */
+#view-history .page-row {
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  transition: background var(--motion) ease, border-color var(--motion) ease;
+}
+
+#view-history .page-row:hover {
+  background: var(--raised);
+  border-color: var(--rule-strong);
+}
+
+#view-history .pr-cover,
+#view-radio .radio-art,
+#view-radio .radio-art-blank,
+#view-radio .radio-card-art,
+#view-radio .radio-head-art {
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#view-history .pr-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+#view-history .pr-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#view-history .row-btn {
+  border-radius: 50%;
+}
+
+#view-radio .radio-sec {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -.03em;
+}
+
+#view-radio .radio-row {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  transition: background var(--motion) ease, border-color var(--motion) ease;
+}
+
+#view-radio .radio-row:hover {
+  background: var(--raised);
+  border-color: var(--rule);
+}
+
+#view-radio .radio-card {
+  padding: 8px;
+  border-radius: var(--radius-2);
+  transition: background var(--motion) ease, transform var(--motion) ease;
+}
+
+#view-radio .radio-card:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+#view-radio .radio-title,
+#view-radio .radio-card-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+#view-radio .radio-search input {
+  min-height: 42px;
+  border-radius: var(--radius-1);
+  background: var(--surface);
+}
+
+#view-radio .radio-country {
+  border-radius: 999px;
+}
+
+
+/* Explicit view anchors keep the whole navigation inventory on one grammar. */
+#view-home #home-hero {
+  padding-top: 38px;
+}
+
+#view-explore .explore-container {
+  padding: 28px 32px 40px;
+}
+
+#view-player .s-header h1 {
+  font-family: var(--font-display);
+  letter-spacing: -.045em;
+}
