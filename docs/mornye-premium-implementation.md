@@ -24,7 +24,7 @@ Source-level checks:
 - Confirmed the new layer contains no literal colour values or direct primitive palette references.
 - Added `tests/test_frontend_premium_layer.py` to guard stylesheet load order, balanced blocks, semantic colours, motion ceiling, accessibility hooks, and primary screen coverage.
 - Aligned the shared motion duration with the repository's 120ms motion-token ceiling.
-- Added static tests for generated typography token use and the stylesheet's load/accessibility contracts, including the complete static view inventory (History and Radio included).
+- Added static tests for generated typography token use and the stylesheet's load/accessibility contracts; they enumerate every `view-*` route currently present in `index.html`.
 - Removed one stale artwork ID selector after checking the markup.
 
 ## Validation still required
