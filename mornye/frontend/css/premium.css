@@ -1062,3 +1062,18 @@ html[data-style="music"] .stat-tile-value {
 #view-radio .radio-country {
   border-radius: 999px;
 }
+
+
+/* Explicit view anchors keep the whole navigation inventory on one grammar. */
+#view-home #home-hero {
+  padding-top: 38px;
+}
+
+#view-explore .explore-container {
+  padding: 28px 32px 40px;
+}
+
+#view-player .s-header h1 {
+  font-family: var(--font-display);
+  letter-spacing: -.045em;
+}
