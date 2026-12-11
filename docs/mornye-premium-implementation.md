@@ -8,7 +8,8 @@ Last updated: 2026-12-11
 
 - Added `mornye/frontend/css/premium.css` as a progressive, shared visual layer.
 - Loaded it after the existing console and music styles from `mornye/frontend/boot-head.js`.
-- Added generated `font-ui`, `font-display`, and `font-mono` tokens in `mornye/branding_tokens.py` and regenerated `css/tokens.css`; retained the legacy mono `font` token for compatibility.
+- Added generated `font-ui`, `font-display`, and `font-mono` tokens in `mornye/branding_tokens.py` and updated the generated `css/tokens.css`; retained the legacy mono `font` token for compatibility.
+- Updated `docs/styleguide.html` to load the production premium layer and demonstrate the three typography roles.
 - Introduced a system-sans interface/display hierarchy while keeping technical diagnostics in the JetBrains Mono token.
 - Refined shell/titlebar/sidebar/navigation, Home hero/search, artwork cards and track rows, Settings, Queue/History, Stats, Local files, Following, Logs, Radio/Podcasts/Audiobooks, persistent player and Now Playing.
 - Added visible keyboard focus treatment and a reduced-motion override.
