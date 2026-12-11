@@ -64,5 +64,7 @@ def test_premium_layer_covers_the_primary_app_surfaces() -> None:
         "#view-local",
         "#view-following",
         "#view-logs",
+        "#view-history",
+        "#view-radio",
     ):
         assert selector in css
