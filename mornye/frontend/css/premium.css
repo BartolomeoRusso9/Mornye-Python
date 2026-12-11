@@ -975,3 +975,90 @@ html[data-style="music"] .stat-tile-value {
     padding: 8px 16px 28px;
   }
 }
+
+
+/* History and spoken-word/radio views */
+#view-history .page-row {
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  transition: background var(--motion) ease, border-color var(--motion) ease;
+}
+
+#view-history .page-row:hover {
+  background: var(--raised);
+  border-color: var(--rule-strong);
+}
+
+#view-history .pr-cover,
+#view-radio .radio-art,
+#view-radio .radio-art-blank,
+#view-radio .radio-card-art,
+#view-radio .radio-head-art {
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+#view-history .pr-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+#view-history .pr-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#view-history .row-btn {
+  border-radius: 50%;
+}
+
+#view-radio .radio-sec {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 720;
+  letter-spacing: -.03em;
+}
+
+#view-radio .radio-row {
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-1);
+  transition: background var(--motion) ease, border-color var(--motion) ease;
+}
+
+#view-radio .radio-row:hover {
+  background: var(--raised);
+  border-color: var(--rule);
+}
+
+#view-radio .radio-card {
+  padding: 8px;
+  border-radius: var(--radius-2);
+  transition: background var(--motion) ease, transform var(--motion) ease;
+}
+
+#view-radio .radio-card:hover {
+  background: var(--raised);
+  transform: translateY(-2px);
+}
+
+#view-radio .radio-title,
+#view-radio .radio-card-title {
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+
+#view-radio .radio-search input {
+  min-height: 42px;
+  border-radius: var(--radius-1);
+  background: var(--surface);
+}
+
+#view-radio .radio-country {
+  border-radius: 999px;
+}
