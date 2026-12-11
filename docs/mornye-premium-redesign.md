@@ -1,6 +1,6 @@
 # Mornye Premium — complete GUI redesign
 
-Status: approved direction; implementation not started.
+Status: in progress — Phase 0 source audit completed; first production visual layer integrated; full screen-by-screen visual QA and regression validation remain open.
 Target branch: `redesign/premium-complete`
 Base: `main`
 Scope: complete visual and UX redesign of the GUI in `mornye/frontend/`.
