@@ -60,3 +60,30 @@ This is a source-level audit. The repository was inspected through GitHub source
 - No claim is made that the test suite currently passes; it has not been run.
 - No frontend framework migration is proposed.
 - No Python engine, REST API, extension contract, or persistence changes are proposed.
+
+
+## Implementation progress — 2026-12-11
+
+The first production-facing visual layer is now implemented on
+`redesign/premium-complete`:
+
+- Added `mornye/frontend/css/premium.css`, loaded after the existing console
+  and music styles from `boot-head.js`.
+- Applied a shared typography, spacing, radius and surface system across the
+  shell, navigation, Home, cards, forms, queue/history, Settings, Stats,
+  local files, Following, Logs, persistent player and Now Playing.
+- Kept the existing theme and accent variables as the source of colour, so
+  stored appearance choices continue to flow through the semantic tokens.
+- Kept the existing HTML structure, IDs, event handlers, JavaScript globals,
+  Python bridge, and persistence untouched.
+
+Static checks performed against the committed stylesheet:
+- CSS braces are balanced.
+- No hard-coded colour literals or direct primitive palette references were
+  introduced; the layer consumes the existing semantic tokens.
+- The stylesheet is wired after `music.css`, so its shared refinements win
+  over both existing interface styles.
+
+Not yet verified: browser rendering, desktop pywebview rendering, mobile/PWA
+rendering, screenshot diffs, and the Python test suite. These require running
+the application and its tests; they must not be described as passing yet.
