@@ -10,7 +10,7 @@ Last updated: 2026-12-11
 - Loaded it after the existing console and music styles from `mornye/frontend/boot-head.js`.
 - Added generated `font-ui`, `font-display`, and `font-mono` tokens in `mornye/branding_tokens.py` and regenerated `css/tokens.css`; retained the legacy mono `font` token for compatibility.
 - Introduced a system-sans interface/display hierarchy while keeping technical diagnostics in the JetBrains Mono token.
-- Refined shell/titlebar/sidebar/navigation, Home hero/search, artwork cards and track rows, Settings, Queue/History, Stats, Local files, Following, Logs, persistent player and Now Playing.
+- Refined shell/titlebar/sidebar/navigation, Home hero/search, artwork cards and track rows, Settings, Queue/History, Stats, Local files, Following, Logs, Radio/Podcasts/Audiobooks, persistent player and Now Playing.
 - Added visible keyboard focus treatment and a reduced-motion override.
 - Used existing semantic theme/accent variables for surfaces, borders, text and status; no new hard-coded palette was introduced.
 - Left HTML IDs, data attributes, inline event contracts, JavaScript, Python bridge, provider APIs, and persistence untouched.
@@ -23,7 +23,7 @@ Source-level checks:
 - Confirmed the new layer contains no literal colour values or direct primitive palette references.
 - Added `tests/test_frontend_premium_layer.py` to guard stylesheet load order, balanced blocks, semantic colours, motion ceiling, accessibility hooks, and primary screen coverage.
 - Aligned the shared motion duration with the repository's 120ms motion-token ceiling.
-- Added static tests for generated typography token use and the stylesheet's load/accessibility contracts.
+- Added static tests for generated typography token use and the stylesheet's load/accessibility contracts, including the complete static view inventory (History and Radio included).
 - Removed one stale artwork ID selector after checking the markup.
 
 ## Validation still required
