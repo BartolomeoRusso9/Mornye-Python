@@ -5,8 +5,7 @@
 
 :root,
 body {
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Inter, "Segoe UI", system-ui, sans-serif;
+  --font: var(--font-ui);
   --text-xs: 11px;
   --text-sm: 13px;
   --text-md: 14px;
@@ -702,6 +701,7 @@ input[type="range"] {
 #logArea {
   padding: 18px 20px;
   line-height: 1.75;
+  font-family: var(--font-mono);
 }
 
 /* Artwork remains square and uncropped by surrounding containers. */
