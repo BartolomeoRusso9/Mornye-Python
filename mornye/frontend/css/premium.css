@@ -20,7 +20,7 @@ body {
   --row-head: 34px;
   --rail: 248px;
   --dock: 56px;
-  --motion: 180ms;
+  --motion: 120ms;
   --elevation-overlay: 0 18px 48px rgba(var(--shade-rgb), .28), 0 0 0 1px var(--rule);
 }
 
