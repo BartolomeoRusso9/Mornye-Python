@@ -29,6 +29,12 @@ def test_premium_layer_uses_semantic_palette_tokens() -> None:
     assert "var(--surface)" in css
     assert "var(--signal-strong)" in css
     assert "var(--rule)" in css
+    tokens = (FRONTEND / "css" / "tokens.css").read_text(encoding="utf-8")
+    assert "--font-ui:" in tokens
+    assert "--font-display:" in tokens
+    assert "--font-mono:" in tokens
+    assert "var(--font-ui)" in css
+    assert "var(--font-mono)" in css
 
 
 def test_premium_layer_keeps_motion_within_design_token_ceiling() -> None:
