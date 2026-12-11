@@ -275,6 +275,9 @@ V2_SIZE: dict[str, str] = {
 V2_RADIUS: dict[str, str] = {"radius-1": "2px", "radius-2": "3px"}
 V2_TYPE: dict[str, str] = {
     "font": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
+    "font-ui": "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, 'Segoe UI', system-ui, sans-serif",
+    "font-display": "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Inter, 'Segoe UI', system-ui, sans-serif",
+    "font-mono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
     "text-xs": "10.5px",
     "text-sm": "12px",
     "text-md": "13px",
