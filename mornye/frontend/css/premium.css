@@ -629,6 +629,10 @@ input[type="range"] {
 }
 
 /* Stats: a quiet dashboard with clear metric groupings */
+#view-stats .stat-tiles {
+  border-radius: var(--radius-2);
+}
+
 .stat-tiles {
   overflow: hidden;
   border-radius: var(--radius-2);
