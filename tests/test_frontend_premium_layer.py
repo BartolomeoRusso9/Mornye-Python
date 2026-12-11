@@ -55,6 +55,9 @@ def test_premium_layer_covers_the_primary_app_surfaces() -> None:
     for selector in (
         "#sidebar",
         "#content",
+        "#view-home",
+        "#view-explore",
+        "#view-player",
         "#home-hero",
         "#player-bar",
         "#np-view",
