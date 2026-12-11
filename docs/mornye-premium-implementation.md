@@ -41,3 +41,7 @@ The GitHub source-editing session cannot launch pywebview, a browser session, or
 ## Release gate
 
 Keep this pull request in draft until CI and the visual/manual review above have been completed. Do not merge automatically. Any screenshot baseline update must be tied to a reviewed, intentional visual change.
+
+## Current static view inventory
+
+A final source sweep of `index.html` found 11 static view roots: Home, Explore, Logs, Player, Local, Following, Stats, Settings, Queue, Radio and History. The premium layer and its static contract test now explicitly cover all 11. Dynamic states and script-generated detail surfaces still need runtime screenshot and interaction review.
