@@ -1,6 +1,6 @@
 # Mornye Premium — complete GUI redesign
 
-Status: in progress — Phase 0 source audit completed; Phase 1 typography tokens and shared visual layer integrated; screen-by-screen refinement, runtime visual QA and regression validation remain open.
+Status: in progress — Phase 0 source audit completed; Phase 1 typography tokens/styleguide and Phase 2 shell/shared styling integrated; first styling pass covers all 11 static `view-*` routes. Runtime visual QA, state-by-state polish and regression validation remain open.
 Target branch: `redesign/premium-complete`
 Base: `main`
 Scope: complete visual and UX redesign of the GUI in `mornye/frontend/`.
